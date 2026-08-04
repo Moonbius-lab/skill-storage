@@ -9,12 +9,30 @@ description: 维护 Firefly Astro 博客站点(Moonbius 的博客,仓库 Moonbiu
 
 ## 仓库与部署链路
 
-- 本地路径:`D:\AIshit\Firefly`(独立 git 仓库)
+- 本地路径:**多机使用不写死**。定位顺序:① 环境变量 `FIREFLY_REPO_PATH`(推荐,新机器用 `setx FIREFLY_REPO_PATH "<路径>"` 永久设置)② 本机已知位置
+- 已知位置:
+  - 这台电脑:`D:\code\Firefly`
+  - 原电脑(旧机器):`D:\AIshit\Firefly`
 - 远程:`https://github.com/Moonbius-lab/Firefly.git`(`master` 分支)
 - 线上站点:`https://moonbius.vercel.app/`(Vercel 从 GitHub 自动部署,推送到 master 即触发)
-- 中国大陆网络访问线上站点**需要代理**
+- 中国大陆网络访问 GitHub/线上站点**需要代理**(git 全局代理已配 `http://127.0.0.1:7897`,新机器需自查,代理端口每台机器可能不同)
 - 官方文档站:`https://docs-firefly.cuteleaf.cn/`(源码仓库 `CuteLeaf/Firefly-Docs`,VitePress)
 - 主题上游:`https://github.com/CuteLeaf/Firefly`(更新时 merge upstream/master)
+- 文中所有命令默认在仓库根目录下执行;环境底线 **Node.js 22+、pnpm、Git**
+
+## 新机器初始化(首次使用)
+
+```powershell
+# 1. 配 git 代理(大陆网络必配,端口以本机为准)
+git config --global http.proxy http://127.0.0.1:7897
+git config --global https.proxy http://127.0.0.1:7897
+# 2. 克隆博客仓库
+git clone --branch master https://github.com/Moonbius-lab/Firefly.git D:\code\Firefly
+# 3. 设置环境变量,让 skill 每次都能定位到仓库
+setx FIREFLY_REPO_PATH "D:\code\Firefly"
+# 4. 安装依赖
+pnpm install
+```
 
 ## 环境与命令
 
